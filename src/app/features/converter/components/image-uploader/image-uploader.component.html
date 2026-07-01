@@ -1,0 +1,43 @@
+<input
+    #fileInput
+    type="file"
+    accept="image/jpeg,image/png"
+    class="sr-only"
+    (change)="onFileChange($event)"
+/>
+
+@if (!hasValidFile()) {
+    <div
+            class="upload-zone"
+            role="button"
+            tabindex="0"
+            aria-label="Click to select an image"
+            (click)="triggerFileInput()"
+            (keydown.enter)="triggerFileInput()"
+    >
+        <span class="upload-zone__label">Click to upload an image</span>
+        <span class="upload-zone__hint">JPEG or PNG · max 2 MB</span>
+    </div>
+}
+
+@if (validationError(); as err) {
+    <p class="error" role="alert">
+        @switch (err) {
+            @case ('FILE_TOO_LARGE') {
+                File exceeds the 2 MB limit. Please choose a smaller image.
+            }
+            @case ('INVALID_FORMAT') {
+                Only JPEG and PNG files are accepted.
+            }
+        }
+    </p>
+}
+
+@if (previewUrl(); as url) {
+    <div class="preview">
+        <img [src]="url" alt="Selected image preview" class="preview__image" />
+        <button type="button" class="preview__remove" (click)="onReset()">
+            Remove
+        </button>
+    </div>
+}

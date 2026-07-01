@@ -1,0 +1,14 @@
+<div class="result">
+    <div class="result__header">
+        <h2 class="result__title">Extracted Text</h2>
+        <button
+                type="button"
+                class="copy-btn"
+                [class.copy-btn--success]="copied()"
+                (click)="copyToClipboard()"
+        >
+            {{ copied() ? 'Copied!' : 'Copy to clipboard' }}
+        </button>
+    </div>
+    <pre class="result__body">{{ text() }}</pre>
+</div>

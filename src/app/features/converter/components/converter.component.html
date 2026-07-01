@@ -1,0 +1,20 @@
+<section class="converter">
+    <app-image-uploader (fileSelected)="onFileSelected($event)" />
+
+    <button
+            type="button"
+            class="extract-btn"
+            [disabled]="!canExtract()"
+            (click)="onExtract()"
+    >
+        @if (isLoading()) { Extracting… } @else { Extract Text }
+    </button>
+
+    @if (apiError(); as error) {
+        <p class="api-error" role="alert">{{ error }}</p>
+    }
+
+    @if (extractedText(); as text) {
+        <app-extracted-text [text]="text" />
+    }
+</section>

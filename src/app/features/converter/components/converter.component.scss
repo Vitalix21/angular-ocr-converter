@@ -1,0 +1,32 @@
+.converter {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+.extract-btn {
+  align-self: flex-start;
+  padding: 0.6rem 1.25rem;
+  background: #6200ea;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background 150ms ease;
+
+  &:hover:not(:disabled) { background: #4a00b4; }
+
+  &:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+  }
+}
+
+.api-error {
+  color: #c62828;
+  font-size: 0.875rem;
+}
